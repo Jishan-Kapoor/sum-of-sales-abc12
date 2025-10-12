@@ -2,7 +2,7 @@
 
 ## Summary
 
-The "Sales Summary seed123" is a static web application that calculates the total sales from a CSV file named `data.csv`. The application sets the page title, displays the total sales in a designated HTML element, and harnesses Bootstrap 5 for styling. 
+The "Sales Summary seed123" is a static web application that calculates the total sales from a CSV file named `data.csv`. The application sets the page title, displays the total sales in a designated HTML element, presents a Bootstrap table listing each product with its total sales, and harnesses Bootstrap 5 for styling.
 
 ## Setup
 
@@ -13,7 +13,7 @@ Follow these steps to deploy the application on GitHub Pages:
    ```shell
    git clone https://github.com/your-username/repository-name.git
    ```
-3. **Upload `data.csv`**: Ensure the `data.csv` file is added to the project directory. This file should include a `sales` column with the sales data.
+3. **Upload `data.csv`**: Ensure the `data.csv` file is added to the project directory. This file should include columns for products and sales data.
 4. **Commit Changes**: Add, commit, and push the `data.csv` file to the GitHub repository:
    ```shell
    git add data.csv
@@ -32,17 +32,18 @@ Follow these steps to deploy the application on GitHub Pages:
   - **Dynamic Title Update**: The application sets the page title to "Sales Summary seed123".
   - **Styled with Bootstrap**: The page loads Bootstrap 5 via jsdelivr for a professional design.
   - **Sales Display**: The total sales are displayed inside the HTML element with the ID `#total-sales`.
+  - **Product Sales Table**: Displays a Bootstrap table with the ID `#product-sales` listing each product and its total sales, ensuring `#total-sales` remains accurate.
 
 ## Code Explanation
 
-- **Technical Overview**: The application consists of an HTML file linking to a JavaScript script that reads and processes `data.csv`. The JavaScript calculates the sum of the sales column and updates the DOM elements accordingly.
+- **Technical Overview**: The application consists of an HTML file linking to a JavaScript script that reads and processes `data.csv`. The JavaScript calculates the sum of the sales column and updates the DOM elements accordingly, including rendering the product sales in a Bootstrap table.
 - **Key Libraries**: The web app uses Bootstrap 5 for styling, loaded from `https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css`.
 - **Important Logic**:
   - The script fetches `data.csv` using the Fetch API.
   - A CSV parsing function reads and computes the total of the sales column.
+  - The script dynamically updates the entire sales and populates the `#product-sales` table with detailed product sales data.
   - The sum is then displayed dynamically in the HTML element with the ID `#total-sales`.
 
 ## License
 
 This project is licensed under the MIT License.
-```
