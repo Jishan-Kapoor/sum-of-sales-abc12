@@ -17,12 +17,26 @@
             font-size: 2rem;
             font-weight: bold;
         }
+        #product-sales {
+            margin-top: 2rem;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1 class="text-center">Sales Summary</h1>
         <p class="text-center">Total Sales: $<span id="total-sales">0.00</span></p>
+        <table id="product-sales" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Total Sales</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Dynamic rows will be inserted here -->
+            </tbody>
+        </table>
     </div>
 
     <script>
@@ -32,11 +46,19 @@
                 .then(csvText => {
                     const lines = csvText.trim().split('\n').filter(line => line.trim());
                     let total = 0;
+                    const tbody = document.querySelector('#product-sales tbody');
+                    tbody.innerHTML = ''; // Clear current rows
                     for (let i = 1; i < lines.length; i++) {
                         const cols = lines[i].split(',').map(c => c.trim());
                         if (cols.length > 1) {
+                            const productName = cols[0];
                             const val = parseFloat(cols[1]);
-                            if (!isNaN(val)) total += val;
+                            if (!isNaN(val)) {
+                                total += val;
+                                const row = document.createElement('tr');
+                                row.innerHTML = `<td>${productName}</td><td>${val.toFixed(2)}</td>`;
+                                tbody.appendChild(row);
+                            }
                         }
                     }
                     document.getElementById('total-sales').textContent = total.toFixed(2);
